@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Case Study 12 - Academy Landing Page</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f0f0f0;
+      min-height: 100vh;
+      display: grid;                                /* page layout with named areas */
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header  header"
+        "sidebar main"
+        "footer  footer";
+      gap: 20px 20px;
+      padding-bottom: 60px;                         /* room for fixed footer */
+    }
+
+    /* HEADER: flexbox for logo + nav */
+    header {
+      grid-area: header;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #fff;
+      padding: 10px 30px;
+    }
+    .logo { font-weight: bold; color: #f01414; font-size: 20px; }
+    nav { flex: 1; text-align: center; }
+    nav a { margin: 0 10px; color: #3b8dff; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    /* SIDEBAR: success stories */
+    aside {
+      grid-area: sidebar;
+      background-color: #e9082a;
+      padding: 20px;
+    }
+    aside img { width: 100px; height: 100px; border-radius: 50%; display: block; }
+    aside p { margin: 20px 0 40px; }
+
+    /* MAIN: courses in a 3-column grid */
+    main {
+      grid-area: main;
+      background-color: #0fc0f1;
+      padding: 20px;
+    }
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .course {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .course h3 { margin-top: 0; color: #333; }
+    .course p  { color: #666; margin: 0; }
+
+    /* FOOTER: fixed at bottom */
+    footer {
+      grid-area: footer;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Responsive: stack everything on small screens */
+    @media (max-width: 900px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-areas: "header" "main" "sidebar" "footer";
+      }
+      .courses { grid-template-columns: 1fr; }
+      header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CODEMPOWER ACADEMY</div>
+    <nav>
+      <a href="#">Home</a><a href="#">About</a><a href="#">Courses</a><a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <aside>
+    <h2>Success Stories</h2>
+    <img src="https://placehold.co/100x100" alt="Student 1">
+    <p>"The training at Codempower Academy helped me secure my first job as a Web Developer!"</p>
+    <img src="https://placehold.co/100x100" alt="Student 2">
+    <p>"The data engineering program was excellent, and the hands-on projects were very helpful."</p>
+  </aside>
+
+  <main>
+    <h1>Our Career Oriented Courses</h1>
+    <div class="courses">
+      <div class="course"><h3>Web Developer</h3><p>Learn front-end and back-end technologies.</p></div>
+      <div class="course"><h3>DevOps Engineer</h3><p>Master the principles of DevOps and automation.</p></div>
+      <div class="course"><h3>Data Engineer</h3><p>Understand data architecture and pipelines.</p></div>
+      <div class="course"><h3>UI/UX Designer</h3><p>Learn the art of designing intuitive user interfaces and experiences.</p></div>
+      <div class="course"><h3>Data Analyst</h3><p>Analyze and interpret data to make informed decisions.</p></div>
+      <div class="course"><h3>Mobile Developer</h3><p>Create cross-platform mobile apps with ease.</p></div>
+    </div>
+  </main>
+
+  <footer>&copy; 2024 Codempower Academy | All Rights Reserved</footer>
+</body>
+</html>

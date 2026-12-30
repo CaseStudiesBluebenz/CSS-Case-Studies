@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Case Study 8 - Product Showcase with Borders</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8f8f8; margin: 0; padding: 20px; }
+    h1 { text-align: center; color: #333; }
+
+    .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+
+    .product-card {
+      width: 250px;
+      padding: 20px;                              
+      border: 3px solid #ddd;                      
+      border-radius: 12px;                         
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);     
+      text-align: center;
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      border-color: #6a1b9a;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .product-card img {
+      width: 100%;
+      border: 2px solid #6a1b9a;                   /* inner border around the image */
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .product-card h3 { color: #333; margin: 25px 0 10px; }
+    .price {
+      color: #6a1b9a;
+      font-size: 18px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #6a1b9a;           /* border-style: dashed */
+    }
+    .buy-btn {
+      margin-top: 15px;
+      padding: 8px 20px;
+      background-color: #fff;
+      color: #6a1b9a;
+      border: 2px solid #6a1b9a;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .buy-btn:hover {                               /* border colour + thickness change */
+      background-color: #6a1b9a;
+      color: #fff;
+      border-color: #4a148c;
+      border-width: 4px;
+      padding: 6px 18px;                           /* keeps button size steady */
+    }
+  </style>
+</head>
+<body>
+  <h1>Explore Our Exclusive Products</h1>
+  <div class="container">
+    <div class="product-card"><img src="images/tv.jpeg" alt=""><h3>TV</h3><div class="price">$29.99</div><button class="buy-btn">Buy Now</button></div>
+    <div class="product-card"><img src="images/earphones.jpeg" alt=""><h3>Earphones</h3><div class="price">$49.99</div><button class="buy-btn">Buy Now</button></div>
+    <div class="product-card"><img src="images/smartwatch.jpeg" alt=""><h3>Smartwatch</h3><div class="price">$69.99</div><button class="buy-btn">Buy Now</button></div>
+  </div>
+</body>
+</html>

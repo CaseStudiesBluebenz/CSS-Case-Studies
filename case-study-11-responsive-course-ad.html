@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Case Study 11 - Responsive Course Advertisement</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #fafafa; margin: 0; padding: 10px; }
+
+    /* Base (small screens): single column, image stacked on top */
+    .ad {
+      display: flex;
+      flex-direction: column;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+    .ad img { width: 100%; display: block; }
+    .content { padding: 20px; }
+    .content h1 { font-size: 22px; color: #333; margin: 0 0 10px; }
+    .content p  { font-size: 15px; color: #555; margin: 0 0 25px; }
+    .content button {
+      background-color: #007bff; color: #fff;
+      border: none; padding: 10px 20px;
+      border-radius: 5px; cursor: pointer;
+    }
+
+    @media (min-width: 601px) {
+      .content h1 { font-size: 26px; }
+      .content p  { font-size: 17px; }
+    }
+   
+    @media (min-width: 1024px) {
+      .ad { flex-direction: row; }
+      .ad img { width: 33%; object-fit: cover; }
+      .content { padding: 40px 40px; }
+      .content h1 { font-size: 30px; }
+      .content p  { font-size: 18px; }
+    }
+    @media (max-width: 600px) {
+      .content h1 { font-size: 20px; }
+      .content p  { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ad">
+    <img src="images/fsd.jpeg" alt="Full Stack Developer course">
+    <div class="content">
+      <h1>Become a Full Stack Developer</h1>
+      <p>Learn to build web applications from scratch with Codempower Academy's comprehensive Full Stack Development course. Limited seats available!</p>
+      <button>Learn More</button>
+    </div>
+  </div>
+</body>
+</html>

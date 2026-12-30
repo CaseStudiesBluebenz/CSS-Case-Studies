@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Case Study 13 - Travel Destinations</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f5f5fa; margin: 0; padding: 30px 20px; }
+    h1 { text-align: center; color: #333; }
+
+    .destinations {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+    .destination {
+      width: 375px;
+      height: 250px;
+      border-radius: 10px;
+      overflow: hidden;                  /* clips the overlay to rounded corners */
+      position: relative;
+      /* background properties */
+      background-size: cover;            /* image covers entire box */
+      background-position: center;       /* centred */
+      background-repeat: no-repeat;      /* never tiles */
+      background-color: #888;            /* fallback if image fails to load */
+    }
+    /* Replace these URLs with your own travel photos (e.g. images/paris.jpg) */
+    .paris { background-image: url('images/paris.jpeg'); }
+    .bali  { background-image: url('images/bali.jpeg'); }
+    .kyoto { background-image: url('images/tokyo.jpeg'); }
+
+    /* Colour overlay across the bottom so the text stays readable */
+    .overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      padding: 12px;
+    }
+    .overlay h2 { margin: 0; font-size: 26px; }
+    .overlay p  { margin: 4px 0 0; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Explore Beautiful Destinations</h1>
+  <div class="destinations">
+    <div class="destination paris"><div class="overlay"><h2>Paris</h2><p>The City of Light and Love</p></div></div>
+    <div class="destination bali"><div class="overlay"><h2>Bali</h2><p>A Tropical Paradise</p></div></div>
+    <div class="destination kyoto"><div class="overlay"><h2>Kyoto</h2><p>Ancient Temples &amp; Cherry Blossoms</p></div></div>
+  </div>
+</body>
+</html>
